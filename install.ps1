@@ -135,8 +135,8 @@ $env:PM2_HOME = $Pm2HomeDir
 Update-NodePath
 Refresh-Env-Vars
 
-# Install only production dependencies
-npm install --omit=dev
+# Install dependencies (including dev for tsx so PM2 can run TypeScript)
+npm install
 
 # Install pm2 globally (to C:\nodejs\npm-global)
 npm install pm2@latest -g
@@ -150,7 +150,8 @@ if (-not (Test-Path -Path .env)) {
 # Run pm2 command (use absolute path for --env-file so PM2 child resolves it correctly)
 $envFile = Join-Path $PSScriptRoot ".env"
 $pm2Cmd = Join-Path $NpmGlobalDir "pm2.cmd"
-& $pm2Cmd start (Join-Path $PSScriptRoot "index.js") --name siregi-bot --node-args="--env-file=$envFile"
+$tsxPath = Join-Path $PSScriptRoot "node_modules\.bin\tsx.cmd"
+& $pm2Cmd start (Join-Path $PSScriptRoot "index.ts") --name siregi-bot --interpreter $tsxPath --node-args="--env-file=$envFile"
 
 # Save process list
 & $pm2Cmd save --force

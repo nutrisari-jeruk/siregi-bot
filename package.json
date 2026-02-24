@@ -2,10 +2,10 @@
 	"name": "jkn-fp-api",
 	"description": "JKN finger print API for automated APM",
 	"version": "0.0.2",
-	"main": "index.js",
+	"main": "index.ts",
 	"type": "module",
 	"scripts": {
-		"start": "node --env-file=.env --watch index.js"
+		"start": "tsx --watch --env-file=.env index.ts"
 	},
 	"keywords": [
 		"jkn",
@@ -22,9 +22,13 @@
 	},
 	"license": "MIT",
 	"dependencies": {
+		"express": "^5.2.1",
 		"node-autoit-koffi": "^1.0.5"
 	},
 	"devDependencies": {
-		"@types/node": "^22.13.14"
+		"@types/express": "^5.0.6",
+		"@types/node": "^22.13.14",
+		"tsx": "^4.21.0",
+		"typescript": "^5.9.3"
 	}
 }

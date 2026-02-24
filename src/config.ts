@@ -1,0 +1,30 @@
+import type { AppConfig } from './types.js';
+
+export const host = '127.0.0.1';
+export const port = Number(process.env.SERVER_PORT) || 3000;
+
+export const fingerprintConfig: AppConfig = {
+	win_title: process.env.FP_WIN_TITLE || 'Aplikasi Registrasi Sidik Jari',
+	app_path:
+		process.env.FP_INS_PATH ||
+		'C:\\Program Files (x86)\\BPJS Kesehatan\\Aplikasi Sidik Jari BPJS Kesehatan\\After.exe',
+	coords: {
+		firstInput: { x: 223, y: 179 },
+		cardInput: { x: 223, y: 121 }
+	}
+};
+
+export const faceConfig: AppConfig = {
+	win_title: process.env.FC_WIN_TITLE || '',
+	app_path: process.env.FC_INS_PATH || '',
+	coords: {
+		firstInput: {
+			x: Number(process.env.FC_COORD_FIRST_X) || 223,
+			y: Number(process.env.FC_COORD_FIRST_Y) || 179
+		},
+		cardInput: {
+			x: Number(process.env.FC_COORD_CARD_X) || 223,
+			y: Number(process.env.FC_COORD_CARD_Y) || 121
+		}
+	}
+};
