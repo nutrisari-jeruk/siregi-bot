@@ -21,7 +21,7 @@ function toString(v: string | string[] | undefined): string {
 	return Array.isArray(v) ? v[0] ?? '' : v;
 }
 
-function handleFingerprint(config: AppConfig) {
+function createLoginCardFlowHandler(config: AppConfig) {
 	return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
 		const username = toString(req.body?.username);
 		const password = toString(req.body?.password);
@@ -65,19 +65,9 @@ export function createApp(): express.Express {
 		res.status(200).json({ message: pkg.description });
 	});
 
-	app.post('/', handleFingerprint(fingerprintConfig));
-	app.post('/fingerprint', handleFingerprint(fingerprintConfig));
-
-	app.post('/face-recognition', (req, res, next) => {
-		if (!faceConfig.win_title || !faceConfig.app_path) {
-			res.status(400).json({
-				message:
-					'FC_WIN_TITLE and FC_INS_PATH environment variables are required for face recognition'
-			});
-			return;
-		}
-		return handleFingerprint(faceConfig)(req, res, next);
-	});
+	app.post('/', createLoginCardFlowHandler(fingerprintConfig));
+	app.post('/fingerprint', createLoginCardFlowHandler(fingerprintConfig));
+	app.post('/face-recognition', createLoginCardFlowHandler(faceConfig));
 
 	app.use((_req, res) => {
 		res.status(404).json({ message: 'Not found' });

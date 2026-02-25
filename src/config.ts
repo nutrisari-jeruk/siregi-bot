@@ -16,10 +16,10 @@ export const fingerprintConfig: AppConfig = {
 };
 
 export const faceConfig: AppConfig = {
-	win_title: process.env.FC_WIN_TITLE || '',
-	app_path: process.env.FC_INS_PATH || '',
+	win_title: process.env.FC_WIN_TITLE || 'Login',
+	app_path: process.env.FC_INS_PATH || 'D:\\frista\\frista.exe',
 	login_mode: 'face-recognition',
-	win_title_after_login: process.env.FC_WIN_TITLE_AFTER_LOGIN || undefined,
+	win_title_after_login: process.env.FC_WIN_TITLE_AFTER_LOGIN || 'Frista',
 	coords: {
 		firstInput: {
 			x: Number(process.env.FC_COORD_FIRST_X) || 223,
