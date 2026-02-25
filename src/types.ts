@@ -3,9 +3,14 @@ export interface Coords {
 	y: number;
 }
 
+export type LoginMode = 'fingerprint' | 'face-recognition';
+
 export interface AppConfig {
 	win_title: string;
 	app_path: string;
+	login_mode: LoginMode;
+	/** If set, after login use this title for card flow and exit checks (e.g. app renames window). */
+	win_title_after_login?: string;
 	coords: {
 		firstInput: Coords;
 		cardInput: Coords;

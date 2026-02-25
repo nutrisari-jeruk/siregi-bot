@@ -8,6 +8,7 @@ export const fingerprintConfig: AppConfig = {
 	app_path:
 		process.env.FP_INS_PATH ||
 		'C:\\Program Files (x86)\\BPJS Kesehatan\\Aplikasi Sidik Jari BPJS Kesehatan\\After.exe',
+	login_mode: 'fingerprint',
 	coords: {
 		firstInput: { x: 223, y: 179 },
 		cardInput: { x: 223, y: 121 }
@@ -17,6 +18,8 @@ export const fingerprintConfig: AppConfig = {
 export const faceConfig: AppConfig = {
 	win_title: process.env.FC_WIN_TITLE || '',
 	app_path: process.env.FC_INS_PATH || '',
+	login_mode: 'face-recognition',
+	win_title_after_login: process.env.FC_WIN_TITLE_AFTER_LOGIN || undefined,
 	coords: {
 		firstInput: {
 			x: Number(process.env.FC_COORD_FIRST_X) || 223,
