@@ -2,8 +2,13 @@ import bot from 'node-autoit-koffi';
 import { setTimeout } from 'node:timers/promises';
 import type { AppConfig, FlowParams, FlowResult, LaunchResult } from './types.js';
 
+const WIN_TITLE_MATCH_MODE = 'WinTitleMatchMode';
+const MATCH_SUBSTRING = 2;
+
 export async function launch_and_activate(config: Pick<AppConfig, 'win_title' | 'app_path'>): Promise<LaunchResult> {
 	const { win_title, app_path } = config;
+
+	await bot.opt(WIN_TITLE_MATCH_MODE, MATCH_SUBSTRING);
 
 	const already_open = await bot.winExists(win_title);
 	if (!already_open) {
@@ -32,12 +37,7 @@ export async function run_login_and_card_flow(params: FlowParams): Promise<FlowR
 		await bot.winSetOnTop(win_title, '', 1);
 	}
 
-	if (already_open) {
-		await bot.mouseMove(left + coords.cardInput.x, top + coords.cardInput.y, 0);
-		await bot.mouseClick('left');
-		await bot.send('^a');
-		await bot.send('{BACKSPACE}');
-	} else {
+	if (!already_open) {
 		await bot.mouseMove(left + coords.firstInput.x, top + coords.firstInput.y, 0);
 		await bot.mouseClick('left');
 
@@ -58,6 +58,10 @@ export async function run_login_and_card_flow(params: FlowParams): Promise<FlowR
 		await setTimeout(Number(wait) || 3_593);
 	}
 
+	await bot.mouseMove(left + coords.cardInput.x, top + coords.cardInput.y, 0);
+	await bot.mouseClick('left');
+	await bot.send('^a');
+	await bot.send('{BACKSPACE}');
 	await bot.send(String(card_number));
 
 	if (exit) {
