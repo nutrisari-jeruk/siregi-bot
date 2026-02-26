@@ -1,6 +1,6 @@
 import type { AppConfig } from './types.js';
 
-export const host = '127.0.0.1';
+export const host = process.env.SERVER_HOST || '0.0.0.0';
 export const port = Number(process.env.SERVER_PORT) || 3000;
 
 export const fingerprintConfig: AppConfig = {
